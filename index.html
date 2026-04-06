@@ -3,21 +3,88 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Redirecting…</title>
+  <title>Survey Language Selection</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 40px 20px;
+      background: #f7f7fb;
+      color: #222;
+    }
+    .box {
+      max-width: 500px;
+      margin: 60px auto;
+      background: white;
+      padding: 30px 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+    }
+    h1 {
+      font-size: 24px;
+      margin-bottom: 10px;
+    }
+    p {
+      font-size: 16px;
+      margin-bottom: 25px;
+      line-height: 1.5;
+    }
+    button {
+      display: block;
+      width: 100%;
+      max-width: 260px;
+      margin: 12px auto;
+      padding: 14px 20px;
+      font-size: 17px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      background: #4a6cf7;
+      color: white;
+    }
+    button:hover {
+      opacity: 0.95;
+    }
+  </style>
 </head>
 <body>
+  <div class="box">
+    <h1>Επιλέξτε γλώσσα / Choose language</h1>
+    <p>
+      Παρακαλώ επιλέξτε τη γλώσσα του ερωτηματολογίου.<br>
+      Please select the language of the questionnaire.
+    </p>
+
+    <button onclick="goGreek()">🇬🇷 Ελληνικά</button>
+    <button onclick="goEnglish()">🇬🇧 English</button>
+  </div>
+
   <script>
-    const forms = [
+    const greekForms = [
       "https://docs.google.com/forms/d/e/1FAIpQLSdsg7eIBqf97a1R3o9Q10EIIqGgup8h5FvIFOQjw0zbvffDRw/viewform",
       "https://docs.google.com/forms/d/e/1FAIpQLSe1cWlhXvAJhjGgbYSk9Eh10Mv9GmxqMM4SygbsaqOIkzxjqA/viewform",
       "https://docs.google.com/forms/d/e/1FAIpQLSeCnTvuBih_bu7Ko2sCi_NZnHB69RbgC0-9W7NivH68DpaSdA/viewform",
       "https://docs.google.com/forms/d/e/1FAIpQLSeQlCRqpfGdm4UxyeiyXCIWqK__G500GfxyCECv_H7bLF9I5Q/viewform"
     ];
 
-    const url = forms[Math.floor(Math.random() * forms.length)];
-    window.location.replace(url);
-  </script>
+    const englishForms = [
+      "https://docs.google.com/forms/d/e/1FAIpQLSdJRZGiGZQVBYUzhdXd_shjNNfmsrWkW94Xbc3NwpTouDCEPw/viewform",
+      "https://docs.google.com/forms/d/e/1FAIpQLSdyo2vqoPTuNa_S2uxZR-G9NMYJIhtrqhYhflNTXAvXAnMmcg/viewform",
+      "https://docs.google.com/forms/d/e/1FAIpQLScEquNxCxpwfnKji17lHfxHRn8TKM3BuhLRCz1UXHs3bQBasg/viewform",
+      "https://docs.google.com/forms/d/e/1FAIpQLSdksR1-amMkjSlQRSeDJAdW7ITD1PlmrmObrhdVycB5HH8Jeg/viewform"
+    ];
 
-  <p>Redirecting...</p>
+    function getRandomForm(forms) {
+      return forms[Math.floor(Math.random() * forms.length)];
+    }
+
+    function goGreek() {
+      window.location.href = getRandomForm(greekForms);
+    }
+
+    function goEnglish() {
+      window.location.href = getRandomForm(englishForms);
+    }
+  </script>
 </body>
 </html>
